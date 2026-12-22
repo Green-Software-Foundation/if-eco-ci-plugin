@@ -8,7 +8,7 @@ const {APIRequestError} = ERRORS;
 
 export const EcoCiAPI = () => {
   const greenCodingAPI = axios.create({
-    baseURL: 'https://api.green-coding.io/v1/ci/',
+    baseURL: 'https://api.green-coding.io/',
   });
 
   greenCodingAPI?.interceptors?.response?.use(
@@ -29,7 +29,8 @@ export const EcoCiAPI = () => {
       return response.data.data;
     },
     error => {
-      const errorMessage = error?.response?.data?.err[0]?.msg;
+      const err = error?.response?.data?.err;
+      const errorMessage = Array.isArray(err) ? err[0]?.msg : err;
       if (error.response) {
         throw new APIRequestError(
           `Error fetching data from Green Coding API. ${JSON.stringify(
@@ -50,7 +51,7 @@ export const EcoCiAPI = () => {
    * Gets data for all branches for a given time range.
    */
   const getAllBranchesDataForTimeRange = async (params: EcoCiParams) => {
-    const result = await greenCodingAPI.get<string, any>('runs', {
+    const result = await greenCodingAPI.get<string, any>('v1/ci/runs', {
       params: {
         repo: params.repo,
         sort_by: 'date',
@@ -87,7 +88,7 @@ export const EcoCiAPI = () => {
    * Gets data for a branch for a given time range.
    */
   const getData = async (params: EcoCiParams) => {
-    const result = await greenCodingAPI.get<string, any>('measurements', {
+    const result = await greenCodingAPI.get<string, any>('v2/ci/measurements', {
       params: {
         ...params,
         start_date:

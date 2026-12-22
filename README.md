@@ -126,4 +126,4 @@ if-run -m <path-to-your-manifest>
 
 The plugin simply grabs data for a given repository from the [Green Coding API](metrics.green-coding.io).
 
-- To calculate `energy` and `carbon`, the plugin uses [this](https://api.green-coding.io/docs#/default/get_ci_measurements_v1_ci_measurements_get) endpoint.
+- To calculate `energy` and `carbon`, the plugin uses [this](https://api.green-coding.io/docs#/default/get_ci_measurements_v2_ci_measurements_get) endpoint.

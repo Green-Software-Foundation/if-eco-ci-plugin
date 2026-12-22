@@ -37,11 +37,14 @@ describe('lib/eco-ci: ', () => {
         'github',
         83,
         'Node.js CI',
-        '',
-        '',
+        null,
+        null,
         '',
         440,
-        50174.100999999995,
+        12650,
+        37524,
+        null,
+        50174,
       ],
       [
         7555000,
@@ -54,11 +57,14 @@ describe('lib/eco-ci: ', () => {
         'github',
         15,
         'Node.js CI',
-        '',
-        '',
+        null,
+        null,
         '',
         436,
-        4149.921,
+        915,
+        3235,
+        null,
+        4150,
       ],
       [
         30795000,
@@ -71,11 +77,14 @@ describe('lib/eco-ci: ', () => {
         'github',
         46,
         'Node.js CI',
-        '',
-        '',
+        null,
+        null,
         '',
         436,
-        15423.817,
+        3730,
+        11694,
+        null,
+        15424,
       ],
       [
         76773000,
@@ -88,11 +97,14 @@ describe('lib/eco-ci: ', () => {
         'github',
         47,
         'Node.js CI',
-        '',
-        '',
+        null,
+        null,
         '',
         436,
-        38038.049,
+        9298,
+        28740,
+        null,
+        38038,
       ],
       [
         19496000,
@@ -105,11 +117,14 @@ describe('lib/eco-ci: ', () => {
         'github',
         41,
         'Node.js CI',
-        '',
-        '',
+        null,
+        null,
         '',
         436,
-        9926.825,
+        2361,
+        7566,
+        null,
+        9927,
       ],
       [
         104229000,
@@ -122,11 +137,14 @@ describe('lib/eco-ci: ', () => {
         'github',
         83,
         'Node.js CI',
-        '',
-        '',
+        null,
+        null,
         '',
         436,
-        50008.865,
+        12623,
+        37386,
+        null,
+        50009,
       ],
     ];
 
@@ -150,7 +168,7 @@ describe('lib/eco-ci: ', () => {
         ];
 
         mock
-          .onGet('https://api.green-coding.io/v1/ci/measurements', config)
+          .onGet('https://api.green-coding.io/v2/ci/measurements', config)
           .reply(200, {
             success: true,
             data: responseData,
@@ -162,7 +180,7 @@ describe('lib/eco-ci: ', () => {
 
         response.forEach((item: any) => {
           expect(item).toHaveProperty('energy', 0.000009521639);
-          expect(item).toHaveProperty('carbon', 0.16772157799999998);
+          expect(item).toHaveProperty('carbon', 0.16772199999999998);
         });
       });
 
@@ -180,7 +198,7 @@ describe('lib/eco-ci: ', () => {
         ];
 
         mock
-          .onGet('https://api.green-coding.io/v1/ci/measurements', config)
+          .onGet('https://api.green-coding.io/v2/ci/measurements', config)
           .reply(200, {
             success: true,
             data: responseData,
@@ -194,7 +212,7 @@ describe('lib/eco-ci: ', () => {
           expect(item).toHaveProperty('energy-used-in-if-main', 0.000009521639);
           expect(item).toHaveProperty(
             'carbon-used-in-if-main',
-            0.16772157799999998
+            0.16772199999999998
           );
         });
       });
@@ -214,7 +232,7 @@ describe('lib/eco-ci: ', () => {
         ];
 
         mock
-          .onGet('https://api.green-coding.io/v1/ci/measurements', config)
+          .onGet('https://api.green-coding.io/v2/ci/measurements', config)
           .reply(200, {
             success: true,
             data: responseData,
@@ -226,7 +244,7 @@ describe('lib/eco-ci: ', () => {
 
         response.forEach((item: any) => {
           expect(item).toHaveProperty('energy', 0.000009521639);
-          expect(item).toHaveProperty('carbon', 0.16772157799999998);
+          expect(item).toHaveProperty('carbon', 0.16772199999999998);
         });
       });
 
@@ -246,7 +264,7 @@ describe('lib/eco-ci: ', () => {
         ];
 
         mock
-          .onGet('https://api.green-coding.io/v1/ci/measurements', config)
+          .onGet('https://api.green-coding.io/v2/ci/measurements', config)
           .reply(200, {
             success: true,
             data: responseData,
@@ -258,7 +276,7 @@ describe('lib/eco-ci: ', () => {
 
         response.forEach((item: any) => {
           expect(item).toHaveProperty('energy', 0.0000028816645999999998);
-          expect(item).toHaveProperty('carbon', 0.05017410099999999);
+          expect(item).toHaveProperty('carbon', 0.050173999999999996);
         });
       });
 
@@ -277,7 +295,7 @@ describe('lib/eco-ci: ', () => {
         ];
 
         mock
-          .onGet('https://api.green-coding.io/v1/ci/measurements', config)
+          .onGet('https://api.green-coding.io/v2/ci/measurements', config)
           .reply(200, {
             success: true,
             data: responseData,
